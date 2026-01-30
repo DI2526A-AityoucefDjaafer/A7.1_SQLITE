@@ -1,0 +1,30 @@
+﻿<Window x:Class="AityoucefDjaafer.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AityoucefDjaafer"
+        xmlns:vm="clr-namespace:AityoucefDjaafer.ViewModels"
+        mc:Ignorable="d"
+        Title="Biblioteca"
+        Height="400"
+        Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainWindowVM/>
+    </Window.DataContext>
+
+    <StackPanel Orientation="Horizontal">
+        <GroupBox Header="Libros" Width="350" Margin="25,0,25,0">
+            <DockPanel>
+                <DataGrid ItemsSource="{Binding ListaLibros}" SelectedItem="{Binding SelectedLibro, Mode=TwoWay}"/>
+            </DockPanel>
+        </GroupBox>
+        <GroupBox Header="Autores" Width="350" Margin="25,0,25,0">
+            <DockPanel>
+                <DataGrid ItemsSource="{Binding ListaAutores}" SelectedItem="{Binding SelectedAutor, Mode=TwoWay}"/>
+            </DockPanel>
+        </GroupBox>
+    </StackPanel>
+</Window>
